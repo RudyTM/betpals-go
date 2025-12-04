@@ -77,22 +77,16 @@
     </div>
 
     <script>
-        // 1. Obtener el código de la URL (ej. ?code=GODIN-123)
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
 
         if (code) {
-            // Mostrar el código visualmente
             document.getElementById('codeDisplay').innerText = code;
 
-            // Construir el Deep Link (El Custom Scheme que configuramos en AndroidManifest)
             const deepLink = "betpals://join/" + code;
             
-            // Asignarlo al botón
             document.getElementById('deepLinkBtn').href = deepLink;
 
-            // Intentar abrirlo automáticamente (Magia)
-            // Usamos un pequeño timeout para que el navegador procese
             setTimeout(() => {
                 window.location.href = deepLink;
             }, 500);
